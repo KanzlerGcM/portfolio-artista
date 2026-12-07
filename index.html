@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio de Artista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* VOICE occasion: perfil pessoal de artista, profissional e descontraído
+   IDEA o caderno de uma pintora: páginas brancas, fita adesiva, anotações à mão, faixas da própria paleta
+   PICTURE o autorretrato pintado pincelada a pincelada, grande, sobre uma mancha de ultramar
+   COLOUR ocre de pigmento, azul ultramar, papel branco; bordô de museu só na abertura
+   TYPE Fraunces para nome e títulos, Manrope para texto, Caveat para as anotações
+   LAYOUT faixa ocre com nome e retrato; ficha, obras, caderno de processo em azul, sobre, percurso, contato em ocre */
+:root{color-scheme:light dark;--paper:light-dark(#fcfbf9,#151413);--ink:light-dark(#1a1917,#f1eee8);--mute:light-dark(#5f5b55,#aba69e);--line:light-dark(#e4e0d9,#302e2b);--card:light-dark(#ffffff,#201f1d);--sky:light-dark(#e3edf1,#15222a);--acc:light-dark(#2433c9,#9aa4ff);--ochre:#e8a83a;--ultra:#2433c9;--dark:#1a1917}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,50px)}
+h2::after{content:"";display:block;width:2.6em;height:.34em;margin-top:.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22'%3E%3Cpath d='M5 13C45 4 95 6 125 9S182 15 195 7' stroke='%232433c9' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Cpath d='M20 17C70 12 130 13 170 14' stroke='%232433c9' stroke-width='4' stroke-linecap='round' fill='none' opacity='.5'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+.ob h2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22'%3E%3Cpath d='M5 13C45 4 95 6 125 9S182 15 195 7' stroke='%23e8a83a' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Cpath d='M20 17C70 12 130 13 170 14' stroke='%23e8a83a' stroke-width='4' stroke-linecap='round' fill='none' opacity='.5'/%3E%3C/svg%3E")}
+a{color:var(--acc)}img{max-width:100%;display:block}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hand{font-family:Caveat,"Comic Sans MS",cursive;font-weight:600;font-size:26px;line-height:1.1}
+.lede{color:var(--mute);max-width:62ch;margin:14px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--dark);background:var(--dark);color:#fff;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--dark)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.tape{position:absolute;z-index:2;width:110px;height:30px;background:rgba(250,244,225,.72);box-shadow:0 1px 2px rgba(0,0,0,.15);pointer-events:none}
+.note{font-size:13px;color:var(--mute)}
+.ic{width:20px;height:20px;flex:none}
+.pt .s{opacity:0;stroke-dasharray:1 2;stroke-dashoffset:1}
+.pt.go .s{animation:dr .6s ease-out forwards}
+.pt .base{opacity:0}
+.pt.go .base{animation:fd .8s ease forwards}
+.pt.done .s,.pt.done .base{opacity:1;stroke-dashoffset:0;animation:none}
+.pt .fin{opacity:0}
+.pt.go .fin{animation:fd 1.6s ease 3.3s forwards}
+.pt.done .fin{opacity:1}
+@keyframes dr{0%{opacity:0;stroke-dashoffset:1}6%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes fd{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pt .s,.pt .base,.pt .fin{opacity:1;stroke-dashoffset:0}}
+</style>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on");setTimeout(()=>{if(!window.__introOk)document.documentElement.classList.remove("intro-on")},4000)}catch(e){}</script>
+</head>
+<body>
+
+<style>
+#intro{display:none;position:fixed;inset:0;z-index:100;background:#2e1015;overflow:hidden;color:#fbf3e6}
+.intro-on #intro{display:block}
+.intro-on body{overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:3300px;height:1100px;transform-origin:0 0;will-change:transform;background:radial-gradient(120% 90% at 40% 35%,#6a2630,#4a1a21 55%,#36121a)}
+#stage .floor{position:absolute;left:0;right:0;top:1010px;height:90px;background:#2a0d12;border-top:2px solid #5a2029}
+.spot{position:absolute;pointer-events:none;background:radial-gradient(50% 60% at 50% 0%,rgba(255,226,170,.30),rgba(255,226,170,.07) 60%,transparent 76%)}
+.ip{position:absolute;overflow:hidden;background:#fff;padding:10px;box-shadow:0 34px 60px -24px rgba(0,0,0,.85)}
+.ip svg,.ip img{width:100%;height:100%;display:block;object-fit:cover}
+.ilab{position:absolute;font:15px/1.4 Manrope,sans-serif;color:#e6c9b6}
+.ilab b{display:block;font:600 21px Fraunces,serif;color:#fbf3e6}
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(30,6,10,.35),transparent 22%,transparent 50%,rgba(30,6,10,.78))}
+.itx{position:absolute;z-index:2;left:max(6vw,20px);right:max(6vw,20px);bottom:max(9vh,72px)}
+.itx h2{font-size:clamp(54px,11vw,150px);color:#fbf3e6;line-height:.95}
+.itx h2::after{display:none}
+.itx .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-right:.22em}
+.itx .c{display:inline-block;transform:translateY(110%);transition:transform .95s cubic-bezier(.2,.8,.2,1)}
+.itx p{margin:14px 0 0;font-size:clamp(16px,2vw,21px);color:#f0dccb;opacity:0;transform:translateY(10px);transition:opacity .8s .5s,transform .8s .5s}
+.itx .hand{font-size:clamp(26px,3vw,36px);color:#f3c766;margin:0 0 4px;opacity:0;transition:opacity .8s}
+.itx.show .c{transform:none}
+.itx.show p,.itx.show .hand{opacity:1;transform:none}
+.itx.out{opacity:0;transition:opacity .5s}
+#icap h2{font-size:clamp(30px,5vw,58px)}
+.ictl{position:absolute;z-index:3;top:14px;right:max(4vw,16px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ictl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,240,225,.4);background:rgba(40,8,14,.4);color:#fbf3e6;font:600 14px Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.ictl button[aria-pressed=true]{background:#f3c766;color:#2e1015;border-color:#f3c766}
+.ibar{position:absolute;z-index:3;left:0;top:0;height:3px;width:100%;background:rgba(255,255,255,.1)}
+.ibar i{display:block;height:100%;width:0;background:#e8a83a}
+#iblack{position:absolute;inset:0;z-index:4;background:#120406;pointer-events:none}
+</style>
+<div id="intro" aria-label="Abertura animada do portfólio">
+  <div id="stage"></div>
+  <div class="itx" id="ititle"><p class="hand" id="ihi"></p><h2 id="iname"></h2><p id="irole"></p></div>
+  <div class="itx" id="icap"><h2 id="icapT"></h2><p id="icapM"></p></div>
+  <div class="ibar"><i id="ibar"></i></div>
+  <div class="ictl">
+    <button id="isnd" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path id="isndW" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="isndL">Ligar som</span></button>
+    <button id="iskip" type="button">Pular abertura</button>
+  </div>
+  <div id="iblack"></div>
+</div>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none}
+nav b{font:600 20px Fraunces,serif}
+nav ul{display:flex;align-items:center;gap:2px 18px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0;display:inline-block}
+nav ul a:hover{color:var(--acc)}
+.rp{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.rp .ic{width:16px;height:16px}
+</style>
+<nav><div class="in"><b id="navName">Marina Alves</b><ul><li><a href="#obras">Obras</a></li><li><a href="#processo">Processo</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#percurso">Percurso</a></li><li><a href="#contato">Contato</a></li><li><button id="replay" class="rp" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Ver abertura</button></li></ul></div></nav>
+
+<style>
+.hero{background:var(--ochre);color:var(--dark);overflow:hidden}
+.hin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px 56px;align-items:center}
+.hi{transform:rotate(-4deg);transform-origin:left;font-size:34px;color:#1b2794;margin:0 0 4px}
+.hero h1{font-size:clamp(60px,9.4vw,134px);line-height:.9}
+.hero .role{font-size:18px;font-weight:700;margin:18px 0 0}
+.hero .stm{font-size:17.5px;margin:12px 0 26px;max-width:46ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.pal{margin-top:34px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.pal .hand{color:#1b2794;font-size:26px;transform:rotate(-3deg)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw div{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600}
+.sw svg{width:42px;height:42px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.hport{position:relative;margin:0 auto;width:min(100%,470px);padding:10px 6px 52px}
+.hport .blob{position:absolute;inset:-6% -18% 2% -14%;width:auto;height:auto}
+.pframe{position:relative;aspect-ratio:4/5;background:#fff;padding:12px;box-shadow:0 34px 50px -26px rgba(0,0,0,.6);transform:rotate(2.5deg)}
+.pframe>svg,.pframe>img{width:100%;height:100%;object-fit:cover;display:block}
+.hport .tape{top:-4px;left:50%;margin-left:-55px;transform:rotate(-4deg)}
+.hport figcaption{position:absolute;left:-4px;bottom:0;display:flex;align-items:flex-end;gap:6px;color:#fff;font-size:27px;transform:rotate(-3deg)}
+.hport figcaption svg{width:46px;height:34px}
+.hero .note{color:#3d2f14;margin:24px 0 0}
+.swap{display:none;position:absolute;z-index:3;top:12px;right:12px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--ultra);color:#fff;font:600 14px Manrope,sans-serif;border:0;cursor:pointer;align-items:center}
+body.edit .swap{display:inline-flex}
+@media(max-width:780px){.hin{grid-template-columns:1fr;gap:0}.hin>div:first-child{display:contents}.hi{order:1}.hero h1{order:2}.hport{order:3;width:min(78%,360px);margin:22px auto 8px;padding-bottom:58px}.hport figcaption{font-size:22px;white-space:nowrap;bottom:2px}.hero .role{order:4}.hero .stm{order:5}.hero .cta{order:6}.pal{order:7}}
+@media(max-width:600px){nav{position:static}}
+</style>
+<header class="band hero" id="topo"><div class="in hin">
+  <div>
+    <p class="hand hi" id="heroHi">oi, eu sou a</p>
+    <h1 id="heroName">Marina Alves</h1>
+    <p class="role" id="heroRole"></p>
+    <p class="stm" id="heroStm"></p>
+    <div class="cta"><a class="btn" href="#obras">Ver obras</a><a class="btn o" href="#contato">Falar comigo</a></div>
+    <div class="pal"><span class="hand">minha paleta</span><div class="sw" id="pal"></div></div>
+  </div>
+  <figure class="hport">
+    <svg class="blob" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M38 22C78 2 150 8 178 40C204 72 196 140 170 170C140 202 64 198 30 168C2 142 -4 66 38 22Z" fill="#2433c9"/><path d="M28 60C30 40 46 28 62 24" stroke="#1b2794" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+    <div class="tape"></div>
+    <div class="pframe" id="heroPortrait"></div>
+    <figcaption class="hand"><svg viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 30C14 26 26 18 36 6"/><path d="M28 6h9v9"/></svg><span id="heroCap">autorretrato, óleo</span></figcaption>
+  </figure>
+</div>
+<div class="in"><p class="note">Nomes, textos e obras desta página são exemplos para substituir pelos seus.</p></div>
+</header>
+
+<style>
+.ficha{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px 64px;align-items:center}
+.ficha .hand{color:var(--acc);margin-top:18px;transform:rotate(-2deg);transform-origin:left}
+.card{position:relative;background:var(--card);padding:34px clamp(20px,3vw,36px) 26px;box-shadow:0 22px 44px -26px rgba(0,0,0,.4);transform:rotate(-.8deg);background-image:repeating-linear-gradient(transparent 0 35px,color-mix(in srgb,var(--acc) 13%,transparent) 35px 36px)}
+.card .tape{top:-12px;left:28px;transform:rotate(-6deg)}
+.card dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:18px 28px;margin:0}
+.card dt{font:600 22px Caveat,cursive;color:var(--acc);line-height:1}
+.card dd{margin:2px 0 0;font-weight:700;font-size:16.5px}
+@media(max-width:780px){.ficha{grid-template-columns:1fr}}
+</style>
+<section class="band" id="resumo"><div class="in ficha">
+  <div><h2>Em resumo</h2><p class="hand">o essencial, para a banca de admissão</p></div>
+  <div class="card"><div class="tape"></div><dl id="facts"></dl></div>
+</div></section>
+
+<style>
+#obras{border-top:1px solid var(--line)}
+.oh{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:26px}
+.oh .hand{color:var(--mute);transform:rotate(-2deg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{columns:3 260px;column-gap:30px}
+.work{break-inside:avoid;margin:0 0 36px;position:relative}
+.hung{cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;width:100%;display:block}
+.work .frame{overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08),4px 0 0 -1px rgba(0,0,0,.10),0 18px 30px -20px rgba(0,0,0,.6);transition:transform .4s ease}
+.work .frame.mat{padding:9px}
+.work .frame img{width:100%;height:100%;object-fit:cover}
+.work .frame svg,.step svg,.lb svg{display:block;width:100%;height:100%}
+.hung:hover .frame{transform:translateY(-4px) rotate(-.6deg)}
+.label{margin-top:12px;font-size:14px;line-height:1.45;color:var(--mute)}
+.label strong{display:block;color:var(--ink);font:600 18px Fraunces,serif}
+.rv .work{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rv .work.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv .work{opacity:1;transform:none}}
+</style>
+<section class="band" id="obras"><div class="in">
+  <div class="oh"><div><h2>Obras</h2><p class="lede" id="count" style="margin-bottom:0"></p></div><p class="hand">toque numa obra para ver de perto</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por técnica"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.ob{background:var(--ultra);color:#fff}
+.ob .lede{color:#d7dcff}
+.book{position:relative;margin-top:10px;background:#fbfaf6;color:var(--dark);padding:46px clamp(18px,3vw,40px) 34px;box-shadow:0 30px 50px -28px rgba(0,0,0,.6);background-image:radial-gradient(circle at 50% 50%,#1b2794 0 5px,transparent 6px);background-size:34px 34px;background-repeat:repeat-x;background-position:0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.step{position:relative}
+.step .frame img{width:100%;height:100%;object-fit:cover}
+.step .frame{position:relative;aspect-ratio:4/5;background:#fff;padding:8px;box-shadow:0 12px 22px -16px rgba(0,0,0,.5)}
+.step:nth-child(1) .frame{transform:rotate(-1.6deg)}
+.step:nth-child(2) .frame{transform:rotate(1.2deg)}
+.step:nth-child(3) .frame{transform:rotate(-.6deg)}
+.step .tape{top:-12px;left:50%;margin-left:-55px;transform:rotate(3deg)}
+.step h3{font:700 32px Caveat,cursive;color:#1b2794;margin:18px 0 4px;letter-spacing:0}
+.step p{margin:0;color:#4a4740}
+.learn{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:10px 48px;margin-top:44px;align-items:start}
+.learn .hand{font-size:40px;color:#f3c766;transform:rotate(-3deg);transform-origin:left}
+.learn p{margin:0;font-size:18px;max-width:62ch}
+@media(max-width:720px){.steps{grid-template-columns:1fr}.step .frame{aspect-ratio:3/2}.learn{grid-template-columns:1fr}}
+</style>
+<section class="band ob" id="processo"><div class="in">
+  <h2 id="caseTitle">Série Marés</h2>
+  <p class="lede" id="caseIntro"></p>
+  <div class="book"><div class="steps" id="steps"></div></div>
+  <div class="learn"><p class="hand">o que aprendi</p><p id="caseLearn"></p></div>
+</div></section>
+
+<style>
+#sobre{background:var(--sky)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,88px);align-items:start}
+.quote{font:400 clamp(26px,3.2vw,38px)/1.25 Fraunces,serif;margin:26px 0 0;text-wrap:balance}
+.quote::before{content:"“";display:block;font-size:2.4em;line-height:.6;color:var(--acc);margin-bottom:6px}
+.sign{font:700 46px Caveat,cursive;color:var(--acc);margin:22px 0 0;transform:rotate(-4deg);transform-origin:left}
+.about p.t{margin:0 0 16px;max-width:62ch}
+.about h3{font-size:24px;margin:30px 0 10px}
+@media(max-width:780px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sobre"><div class="in about">
+  <div><h2>Sobre mim</h2><p class="quote" id="stmt"></p><p class="sign" id="sign"></p></div>
+  <div><div id="bio"></div><h3>Por que Artes Visuais</h3><p class="t" id="motiv"></p></div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 64px;margin-top:30px}
+.cols h3{font-size:24px;margin:0 0 14px}
+.tl{list-style:none;margin:0 0 30px;padding:0 0 0 22px;border-left:2px dashed var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px;padding:0 0 22px}
+.tl li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--ochre);box-shadow:0 0 0 4px var(--paper)}
+.tl .y{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl small{display:block;color:var(--mute);font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 40px}
+.skills span{display:block;font:600 24px Caveat,cursive;color:var(--acc);margin-bottom:6px}
+.skills ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.skills li{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14.5px;font-weight:500}
+.skills li i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+</style>
+<section class="band" id="percurso"><div class="in">
+  <h2>Percurso</h2>
+  <div class="cols">
+    <div><h3>Formação e cursos</h3><ul class="tl" id="tlForm"></ul></div>
+    <div><h3>Exposições e prêmios</h3><ul class="tl" id="tlExpo"></ul></div>
+  </div>
+  <h3 style="font-size:24px;margin:6px 0 16px">Técnicas e ferramentas</h3>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<style>
+#contato{background:var(--ochre);color:var(--dark)}
+.ctg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.ctg .hand{color:#1b2794;font-size:32px;transform:rotate(-3deg);transform-origin:left;margin:16px 0 0}
+.mail{font:600 clamp(24px,3.4vw,40px)/1.15 Fraunces,serif;overflow-wrap:anywhere;margin:0 0 18px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin:0 0 24px}
+.ct div{border-top:1.5px solid rgba(26,25,23,.35);padding-top:10px}
+.ct dt{font-size:13px;font-weight:600}
+.ct dd{margin:2px 0 0;font-size:17px;font-weight:700}
+#contato a{color:var(--dark)}
+#copied{min-height:1.6em;font-size:14px;margin:10px 0 0}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:56px;padding-top:18px;border-top:1.5px solid rgba(26,25,23,.3);font-size:14px}
+@media(max-width:780px){.ctg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contato"><div class="in">
+  <div class="ctg">
+    <div><h2>Contato</h2><p class="hand">obrigada por olhar até aqui!</p></div>
+    <div><p class="mail" id="mail"></p><dl class="ct" id="ct"></dl>
+      <div class="cta"><button class="btn" id="copyMail" type="button">Copiar e-mail</button><a class="btn o" id="cvLink" href="#" target="_blank" rel="noopener">Currículo em PDF</a></div>
+      <p id="copied" aria-live="polite"></p></div>
+  </div>
+  <footer><span id="foot"></span><span>Disponível para entrevista e prova de habilidades específicas.</span></footer>
+</div></section>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(18,12,10,.94);color:#f1efea;display:none;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;padding:64px max(4vw,16px) 28px}
+.lb.open{display:grid}
+.lb .pic{display:flex;align-items:center;justify-content:center;min-height:0}
+.lb .pic>*{max-height:calc(100svh - 110px);max-width:100%}
+.lb .pic img{object-fit:contain}
+.lb .pic svg{width:auto;height:calc(100svh - 110px);max-width:100%}
+.lb aside{overflow:auto;align-self:center}
+.lb h3{font-size:32px;margin-bottom:8px;color:#fff}
+.lb .meta{color:#cfc9bf;font-size:15px;margin:0 0 16px}
+.lb button{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;border-radius:999px;border:1px solid #5a5550;background:#221d1a;color:#fff;cursor:pointer}
+.lb .x{position:absolute;top:10px;right:max(4vw,16px)}
+.lb .nvs{display:flex;gap:8px;margin-top:22px}
+@media(max-width:760px){.lb{grid-template-columns:1fr;overflow:auto;align-content:start}.lb .pic svg{height:auto;width:100%}.lb .pic>*{max-height:62svh}}
+.editbtn{position:fixed;right:16px;bottom:16px;z-index:30;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+body.edit .editbtn{background:var(--ultra);border-color:var(--ultra);color:#fff}
+.edittip{display:none;position:fixed;left:16px;right:16px;bottom:72px;z-index:30;max-width:430px;margin-left:auto;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:14px;box-shadow:0 10px 26px -12px rgba(0,0,0,.5)}
+body.edit .edittip{display:block}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Obra ampliada">
+  <button class="x" id="lbX" type="button" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="pic" id="lbPic"></div>
+  <aside><h3 id="lbT"></h3><p class="meta" id="lbM"></p><p id="lbD"></p>
+    <div class="nvs"><button id="lbP" type="button" aria-label="Obra anterior"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="lbN" type="button" aria-label="Próxima obra"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </aside>
+</div>
+<button class="editbtn" id="editBtn" type="button" aria-pressed="false">Testar com minhas fotos</button>
+<div class="edittip">Toque em <b>Trocar foto</b> em uma obra ou no retrato para ver a página com suas imagens. É só uma pré-visualização neste aparelho: para ficar definitivo, coloque os arquivos na pasta do site e escreva o nome deles em <code>CONFIG</code>, no fim deste arquivo.</div>
+<input type="file" id="fileIn" accept="image/*" hidden>
+
+<script>
+{
+const CONFIG = {
+  nome: 'Marina Alves',
+  saudacao: 'oi, eu sou a',
+  legendaRetrato: 'autorretrato, óleo, 2025',
+  paleta: [['Ocre','#e3a63f'], ['Ultramar','#2433c9'], ['Azul-maré','#2d5a73'], ['Terra','#b8714f'], ['Areia','#e9dcc4']],
+  funcao: 'Pintora e artista visual · São Paulo',
+  frase: 'Pinto o mar, a luz e as pequenas coisas que mudam com ela. Quero cursar Artes Visuais para aprofundar a pintura a óleo e a pesquisa sobre cor.',
+  resumo: [
+    ['Área', 'Pintura e desenho'],
+    ['Formação', 'Ensino médio completo (2025)'],
+    ['Curso pretendido', 'Bacharelado em Artes Visuais'],
+    ['Obras neste portfólio', '{n} trabalhos, 2023–2025'],
+    ['Idiomas', 'Português (nativo), inglês e espanhol'],
+    ['Início desejado', '1º semestre de 2027']
+  ],
+  obras: [
+    {titulo:'Maré baixa', ano:2025, tecnica:'Óleo sobre tela', medidas:'80 × 100 cm', cat:'Pintura', tipo:'mares', proporcao:1.25, destaque:true, foto:'', seed:11, cores:['#cfe0e6','#7fa6b8','#2d5a73','#173447','#e9dcc4'], desc:'Primeira tela da série Marés. Pintei em camadas finas durante três semanas, esperando secar entre uma e outra para manter a transparência da água.'},
+    {titulo:'Fim de tarde', ano:2025, tecnica:'Acrílica sobre tela', medidas:'60 × 60 cm', cat:'Pintura', tipo:'horizonte', proporcao:1, destaque:true, foto:'', seed:7, cores:['#f2b880','#d9725a','#f6e3b0','#3b4f7a','#22314f'], desc:'Estudo de luz rasante pintado em duas sessões ao ar livre. Limitei a paleta a cinco cores para me obrigar a fazer misturas.'},
+    {titulo:'Natureza-morta com vaso', ano:2024, tecnica:'Grafite sobre papel', medidas:'29,7 × 42 cm', cat:'Desenho', tipo:'desenho', proporcao:1.33, destaque:true, foto:'', seed:3, cores:['#f3f1ec','#1f1f1f'], desc:'Desenho de observação: contornei a forma várias vezes, sem apagar, até achar a linha certa. Faz parte de um caderno com mais de 60 folhas.'},
+    {titulo:'Campo aberto', ano:2024, tecnica:'Óleo sobre linho', medidas:'100 × 70 cm', cat:'Pintura', tipo:'campos', proporcao:0.7, foto:'', seed:21, cores:['#e7d6a8','#c9a24a','#7a8b4e','#3e4a2a'], desc:'Paisagem reduzida a faixas de cor. Quis descobrir quanto dá para tirar de uma paisagem antes que ela deixe de ser paisagem.'},
+    {titulo:'Três luas', ano:2025, tecnica:'Acrílica e colagem', medidas:'50 × 50 cm', cat:'Pintura', tipo:'formas', proporcao:1, foto:'', seed:5, cores:['#efe7da','#2433c9','#e85d3f','#f2c14e'], desc:'Composição com papel recortado e tinta. Nasceu de um exercício de cores complementares feito em aula.'},
+    {titulo:'Maré cheia', ano:2025, tecnica:'Óleo sobre tela', medidas:'80 × 100 cm', cat:'Pintura', tipo:'mares', proporcao:1.25, foto:'', seed:42, cores:['#dfe8e3','#8fb5a8','#3f7a73','#1d4646','#f4efe2'], desc:'Par da “Maré baixa”, pintada a partir das mesmas fotos tiradas em Ubatuba, seis horas depois.'},
+    {titulo:'Jardim noturno', ano:2024, tecnica:'Pintura digital (Procreate)', medidas:'3000 × 4000 px', cat:'Digital', tipo:'formas', proporcao:1.33, foto:'', seed:88, cores:['#14213d','#3a5a40','#a3b18a','#e9c46a'], desc:'Ilustração digital feita para um concurso de cartazes da escola. Usei pincéis com textura para imitar guache.'},
+    {titulo:'Caderno de viagem', ano:2023, tecnica:'Aquarela sobre papel', medidas:'21 × 29,7 cm', cat:'Aquarela', tipo:'horizonte', proporcao:0.72, foto:'', seed:19, cores:['#cfe3ef','#9cc3d5','#fbf4e4','#5f8f6b','#2f5d50'], desc:'Página de um caderno de viagem a Paraty. Pinto sempre no local, em menos de quarenta minutos.'}
+  ],
+  processo: {
+    titulo: 'Série Marés: do caderno à tela',
+    intro: 'Como uma ideia saiu de um esboço de bolso e virou duas telas de 80 × 100 cm, em cerca de dois meses.',
+    passos: [
+      {titulo:'Observar e esboçar', texto:'Doze desenhos rápidos na praia, em horários diferentes, para entender como a linha da água muda.', tipo:'desenho', seed:9, cores:['#f3f1ec','#1f1f1f'], foto:''},
+      {titulo:'Estudar a cor', texto:'Pequenos estudos a óleo sobre papel-cartão, só para testar paletas antes de gastar tela.', tipo:'campos', seed:14, cores:['#cfe0e6','#7fa6b8','#2d5a73','#e9dcc4'], foto:''},
+      {titulo:'Obra final', texto:'A tela, pintada em camadas. Guardei os estudos para mostrar o caminho, não só o resultado.', tipo:'mares', seed:11, cores:['#cfe0e6','#7fa6b8','#2d5a73','#173447','#e9dcc4'], foto:''}
+    ],
+    aprendi: 'Que a fase de estudos economiza tempo em vez de gastar. Na primeira tela errei a cor do horizonte e tive que repintar; na segunda, com os estudos feitos antes, acertei de primeira.'
+  },
+  retrato: '',
+  bio: [
+    'Tenho 18 anos e moro em São Paulo. Desenho desde criança, mas foi no ensino médio, entre as aulas de artes e alguns cursos livres, que comecei a pintar de verdade.',
+    'Trabalho principalmente com óleo e acrílica e sempre levo um caderno comigo. Me interessa a luz sobre a água e o jeito como a mesma paisagem muda ao longo do dia.'
+  ],
+  declaracao: 'Pinto devagar e em séries, para olhar várias vezes a mesma coisa até ela me mostrar algo novo.',
+  motivacao: 'Quero uma formação que me dê base teórica e história da arte para entender o que hoje faço por intuição, e orientação para desenvolver séries mais longas. Também quero conhecer linguagens que ainda pratico pouco, como gravura e fotografia.',
+  formacao: [
+    ['2023–25', 'Ensino médio', 'Escola estadual (exemplo), São Paulo'],
+    ['2024', 'Curso livre de pintura a óleo, 40 h', 'Ateliê do bairro (exemplo)'],
+    ['2023', 'Oficina de desenho com modelo vivo', 'Centro cultural (exemplo)']
+  ],
+  exposicoes: [
+    ['2025', 'Exposição coletiva de formandos', 'Galeria da escola'],
+    ['2024', 'Menção honrosa em concurso de cartazes', 'Com a obra “Jardim noturno”'],
+    ['2023', 'Mostra de cadernos de viagem', 'Biblioteca municipal (exemplo)']
+  ],
+  competencias: [
+    ['Pintura', ['Óleo', 'Acrílica', 'Aquarela', 'Guache']],
+    ['Desenho', ['Grafite', 'Carvão', 'Modelo vivo', 'Perspectiva']],
+    ['Digital', ['Procreate', 'Photoshop', 'Fotografar obras']],
+    ['Idiomas', ['Português (nativo)', 'Inglês', 'Espanhol']]
+  ],
+  email: 'marina.alves@exemplo.com',
+  instagram: '@marina.pinta',
+  instagramUrl: 'https://instagram.com/',
+  cidade: 'São Paulo, Brasil',
+  cv: ''   /* ex.: 'cv-marina-alves.pdf' (vazio esconde o botão) */
+};
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rng = seed => { let s = (seed * 9973) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+let uid = 0;
+/* Pinturas de exemplo: uma composição de referência é repintada com milhares de pinceladas
+   num canvas e guardada como imagem (feito uma vez por obra). */
+const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const rgba = (c, a = 1) => { const [r, g, b] = Array.isArray(c) ? c : hex(c); return `rgba(${r},${g},${b},${a})`; };
+const mixc = (a, b, t) => { const A = hex(a), B = hex(b); return A.map((v, i) => Math.round(v + (B[i] - v) * t)); };
+function compose(x, o, W, H, r) {
+  const c = o.cores;
+  const grad = (y0, y1, a, b) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, rgba(a)); g.addColorStop(1, rgba(b)); return g; };
+  const wave = (y, amp) => { x.beginPath(); x.moveTo(0, H); x.lineTo(0, y); for (let px = 0; px <= W; px += 75) x.quadraticCurveTo(px + 37, y + (r() - .5) * amp * 2, px + 75, y + (r() - .5) * amp); x.lineTo(W, H); x.closePath(); };
+  if (o.tipo === 'mares') {
+    x.fillStyle = grad(0, H * .5, c[0], c[4]); x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 6; i++) { x.fillStyle = rgba('#ffffff', .35); x.beginPath(); x.ellipse(r() * W, H * (.06 + r() * .25), 60 + r() * 120, 10 + r() * 16, 0, 0, 7); x.fill(); }
+    [1, 2, 3].forEach((k, i) => { const y = H * (.4 + i * .17); wave(y, 26 - i * 5); x.fillStyle = grad(y - 20, y + H * .25, rgba(mixc(c[k], '#ffffff', .25)), c[k]); x.fill(); x.strokeStyle = rgba(c[4], .7); x.lineWidth = 5; x.stroke(); });
+    wave(H * .87, 10); x.fillStyle = grad(H * .85, H, c[4], rgba(mixc(c[4], '#8a6a40', .3))); x.fill();
+  } else if (o.tipo === 'horizonte') {
+    x.fillStyle = grad(0, H * .62, c[0], c[2]); x.fillRect(0, 0, W, H);
+    const sx = W * (.35 + r() * .3), sy = H * .5, sr = W * .12;
+    const g = x.createRadialGradient(sx, sy, sr * .6, sx, sy, W * .55); g.addColorStop(0, rgba(c[1], .55)); g.addColorStop(1, rgba(c[1], 0)); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = rgba(c[1]); x.beginPath(); x.arc(sx, sy, sr, 0, 7); x.fill();
+    wave(H * .58, 8); x.fillStyle = grad(H * .58, H, c[3], rgba(mixc(c[3], '#000000', .35))); x.fill();
+    for (let i = 0; i < 28; i++) { x.fillStyle = rgba(c[1], .5 * (1 - i / 28)); x.fillRect(sx - sr * (1.2 - i / 40) + (r() - .5) * 20, H * .6 + i * H * .009, sr * (2.4 - i / 20), 4); }
+    wave(H * .82, 16); x.fillStyle = rgba(c[4]); x.fill();
+  } else if (o.tipo === 'campos') {
+    const n = c.length; let y = 0;
+    for (let i = 0; i < n; i++) { const h = H / n * (.75 + r() * .5), nx = c[(i + 1) % n]; x.fillStyle = grad(y, y + h + 30, c[i], rgba(mixc(c[i], nx, .35))); x.fillRect(0, y, W, i === n - 1 ? H : h + 30); y += h; }
+  } else {
+    x.fillStyle = grad(0, H, c[0], rgba(mixc(c[0], '#000000', .12))); x.fillRect(0, 0, W, H);
+    const lum = hex(c[0]).reduce((a, v) => a + v, 0) / 765; x.globalCompositeOperation = lum > .5 ? 'multiply' : 'source-over'; x.globalAlpha = lum > .5 ? 1 : .88;
+    for (let i = 0; i < 6; i++) { const cx = W * (.15 + r() * .7), cy = H * (.15 + r() * .7), rad = W * (.08 + r() * .2), col = c[1 + i % (c.length - 1)]; const g = x.createRadialGradient(cx - rad * .3, cy - rad * .3, rad * .1, cx, cy, rad); g.addColorStop(0, rgba(mixc(col, '#ffffff', .3))); g.addColorStop(1, rgba(col)); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, rad, 0, 7); x.fill(); }
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  }
+}
+function grain(x, W, H, r, amt) {
+  const d = x.getImageData(0, 0, W, H), p = d.data;
+  for (let i = 0; i < p.length; i += 4) { const px = (i / 4) % W, py = (i / 4 / W) | 0, weave = ((px % 4 < 2) ^ (py % 4 < 2)) ? 3 : -3, n = (r() - .5) * amt + weave; p[i] += n; p[i + 1] += n; p[i + 2] += n; }
+  x.putImageData(d, 0, 0);
+  const v = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(40,25,10,.18)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+}
+function drawing(x, o, W, H, r) {
+  const c = o.cores, ink = hex(c[1]);
+  x.fillStyle = c[0]; x.fillRect(0, 0, W, H);
+  const cx = W / 2, base = H * .76, vh = H * .46, j = v => v + (r() - .5) * 9;
+  const prof = [[0,.11],[.12,.19],[.32,.23],[.52,.17],[.7,.08],[.84,.06],[.95,.09],[1,.1]];
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  const pen = (a, w) => { x.strokeStyle = rgba(ink, a); x.lineWidth = w; };
+  for (let k = 0; k < 7; k++) {
+    pen(.18 + r() * .25, .8 + r() * 1.4); x.beginPath();
+    const pts = prof.map(([t, f]) => [cx + f * W, base - t * vh]).concat(prof.slice().reverse().map(([t, f]) => [cx - f * W, base - t * vh]));
+    pts.forEach(([px, py], i) => i ? x.lineTo(j(px), j(py)) : x.moveTo(j(px), j(py))); x.stroke();
+    [[.3, .075, .08], [-.3, .06, .065]].forEach(([dx, dy, rr]) => { x.beginPath(); x.ellipse(j(cx + W * dx), j(base - W * dy), W * rr, W * rr * .93, r(), 0, 7); x.stroke(); });
+    x.beginPath(); x.ellipse(j(cx), j(base - vh), W * .1, W * .025, 0, 0, 7); x.stroke();
+  }
+  pen(.5, 1.6); x.beginPath(); x.moveTo(W * .03, j(base + 2)); x.lineTo(W * .97, j(base)); x.stroke();
+  for (let i = 0; i < 260; i++) { const t = r() * .62, px = cx + W * (.01 + r() * .19) * (1 - t * .55), py = base - t * vh; pen(.12 + r() * .25, .7); x.beginPath(); x.moveTo(px, py); x.lineTo(px + 11, py - 8); x.stroke(); }
+  for (let i = 0; i < 160; i++) { const px = cx + W * (.04 + r() * .42), py = base + 6 + r() * H * .06; pen(.1 + r() * .2, .7); x.beginPath(); x.moveTo(px, py); x.lineTo(px + 16, py - 5); x.stroke(); }
+  grain(x, W, H, r, 10);
+}
+function paint(o) {
+  const W = 600, H = Math.round(600 * (o.proporcao || 1.25)), r = rng(o.seed || 1);
+  const cv = mk(W, H), x = cv.getContext('2d');
+  if (o.tipo === 'desenho') { drawing(x, o, W, H, r); return cv; }
+  if (o.tipo === 'retrato') { portraitPaint(x, W, H, r); return cv; }
+  const ref = mk(W, H), rx = ref.getContext('2d');
+  compose(rx, o, W, H, rng(o.seed || 1)); const px = rx.getImageData(0, 0, W, H).data;
+  x.drawImage(ref, 0, 0);
+  const dir = o.tipo === 'formas' ? null : 0, sizes = [[38, 260], [22, 700], [12, 1500], [6, 2200]];
+  x.lineCap = 'round';
+  for (const [sz, n] of sizes) for (let i = 0; i < n; i++) {
+    const sx = r() * W, sy = r() * H, k = ((sy | 0) * W + (sx | 0)) * 4, jv = (r() - .5) * 22;
+    const col = [px[k] + jv + (r() - .5) * 8, px[k + 1] + jv + (r() - .5) * 8, px[k + 2] + jv + (r() - .5) * 8].map(v => Math.max(0, Math.min(255, Math.round(v))));
+    const w = sz * (.6 + r() * .8), len = w * (1.6 + r() * 2.6), a = (dir === null ? r() * Math.PI : dir + (r() - .5) * .5), dx = Math.cos(a) * len / 2, dy = Math.sin(a) * len / 2, bend = (r() - .5) * w;
+    x.strokeStyle = rgba(col, .78); x.lineWidth = w; x.beginPath(); x.moveTo(sx - dx, sy - dy); x.quadraticCurveTo(sx - dy * bend / len, sy + dx * bend / len, sx + dx, sy + dy); x.stroke();
+    if (sz > 10) { x.lineWidth = Math.max(1, w * .12); x.strokeStyle = rgba(col.map(v => Math.min(255, v + 26)), .35); x.beginPath(); x.moveTo(sx - dx, sy - dy - w * .25); x.lineTo(sx + dx, sy + dy - w * .25); x.stroke(); x.strokeStyle = rgba(col.map(v => Math.max(0, v - 30)), .3); x.beginPath(); x.moveTo(sx - dx, sy - dy + w * .3); x.lineTo(sx + dx, sy + dy + w * .3); x.stroke(); }
+  }
+  grain(x, W, H, r, 14);
+  return cv;
+}
+function mk(W, H) { if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(W, H); const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }
+function portraitPaint(x, W, H, r) {
+  const ref = mk(W, H), q = ref.getContext('2d'), k = W / 400;
+  q.scale(k, k);
+  const P = d => new Path2D(d), lg = (y0, y1, a, b, x0 = 0, x1 = 0) => { const g = q.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+  q.fillStyle = lg(0, 500, '#f0c56a', '#d38d2c', 0, 400); q.fillRect(0, 0, 400, 500);
+  q.fillStyle = lg(70, 384, '#3d2b22', '#1a1210'); q.fill(P('M118 255C104 130 160 70 208 70C268 72 304 128 296 262C294 322 304 360 316 384L96 384C112 340 124 300 118 255Z'));
+  q.fillStyle = lg(262, 342, '#a9664a', '#c98a66'); q.fill(P('M180 262L232 262L238 342L172 342Z'));
+  q.fillStyle = lg(338, 500, '#3b4ad8', '#1a258f'); q.fill(P('M30 500C45 405 110 355 172 338L238 338C300 355 360 405 372 500Z'));
+  q.fillStyle = lg(0, 0, '#f1cfae', '#c4835f', 150, 268); q.fill(P('M205 104C246 104 268 140 268 188C268 240 242 276 205 276C168 276 142 240 142 188C142 140 164 104 205 104Z'));
+  q.lineCap = 'round';
+  [['M146 168C160 118 214 98 262 140', '#2a1d18', 26], ['M168 128C200 108 246 118 268 168', '#523a2b', 16]].forEach(([d, c, w]) => { q.strokeStyle = c; q.lineWidth = w; q.stroke(P(d)); });
+  q.fillStyle = 'rgba(232,144,122,.45)'; q.beginPath(); q.ellipse(240, 214, 16, 10, 0, 0, 7); q.ellipse(172, 214, 14, 9, 0, 0, 7); q.fill();
+  const px = q.getImageData(0, 0, W, H).data;
+  x.drawImage(ref, 0, 0); x.lineCap = 'round';
+  for (const [sz, n] of [[20, 420], [11, 1500], [6, 2600], [3.5, 2200]]) for (let i = 0; i < n; i++) {
+    const sx = r() * W, sy = r() * H, i4 = ((sy | 0) * W + (sx | 0)) * 4, jv = (r() - .5) * 16;
+    const col = [px[i4] + jv, px[i4 + 1] + jv, px[i4 + 2] + jv].map(v => Math.max(0, Math.min(255, Math.round(v))));
+    const inFace = Math.hypot((sx / k - 205) / 64, (sy / k - 190) / 86) < 1, w = (inFace ? sz * .6 : sz) * (.6 + r() * .8) * k * .8;
+    const a = (inFace ? 1.3 : sy / k > 340 ? -.3 : sy / k < 384 && Math.abs(sx / k - 205) < 100 ? 1.45 : -.6) + (r() - .5) * .7, len = w * (1.8 + r() * 2.4), dx = Math.cos(a) * len / 2, dy = Math.sin(a) * len / 2;
+    x.strokeStyle = rgba(col, .8); x.lineWidth = w; x.beginPath(); x.moveTo(sx - dx, sy - dy); x.quadraticCurveTo(sx + (r() - .5) * w, sy + (r() - .5) * w, sx + dx, sy + dy); x.stroke();
+  }
+  x.save(); x.scale(k, k); x.lineCap = 'round';
+  [['M176 186q12 7 24 0', '#3a231a', 3], ['M214 186q12 7 24 0', '#3a231a', 3], ['M172 172q14 -7 28 -2', '#3a231a', 2.6], ['M212 170q14 -5 28 2', '#3a231a', 2.6], ['M206 194q-7 22 3 30', 'rgba(140,80,56,.8)', 2.4], ['M190 242q16 9 32 0', '#a8463a', 3.6]].forEach(([d, c, w]) => { x.strokeStyle = c; x.lineWidth = w; x.stroke(new Path2D(d)); });
+  x.restore();
+  grain(x, W, H, r, 12);
+}
+
+/* Pinta em segundo plano (Worker) para não travar a página; sem Worker, pinta aos poucos */
+const artCache = {}, artIds = {}, artQ = [];
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+let artW = null, artBusy = false;
+try {
+  if (window.Worker && typeof OffscreenCanvas !== 'undefined') {
+    const src = [`const rng=${rng}`, `const hex=${hex}`, `const rgba=${rgba}`, `const mixc=${mixc}`, mk, compose, grain, drawing, portraitPaint, paint].map(String).join('\n') + `\nonmessage=async e=>{try{const c=paint(e.data.o);const b=await c.convertToBlob({type:'image/jpeg',quality:.86});postMessage({id:e.data.id,b})}catch(err){postMessage({id:e.data.id,b:null})}}`;
+    artW = new Worker(URL.createObjectURL(new Blob([src], {type:'text/javascript'})));
+    artW.onmessage = e => { artBusy = false; artDone(e.data.id, e.data.b ? URL.createObjectURL(e.data.b) : ''); artNext(); };
+    artW.onerror = () => { artW = null; artBusy = false; artNext(); };
+  }
+} catch (e) { artW = null; }
+function artDone(id, url) {
+  artCache[id] = url || BLANK;
+  document.querySelectorAll(`[data-art="${id}"]`).forEach(el => { if (el.tagName.toLowerCase() === 'image') el.setAttribute('href', artCache[id]); else el.src = artCache[id]; });
+}
+function artNext() {
+  if (artBusy || !artQ.length) return; const {id, o} = artQ.shift(); artBusy = true;
+  if (artW) artW.postMessage({id, o});
+  else setTimeout(() => { let u = ''; try { const c = paint(o); u = c.toDataURL ? c.toDataURL('image/jpeg', .86) : ''; } catch (e) {} artBusy = false; artDone(id, u); artNext(); }, 30);
+}
+function artId(o) {
+  const key = [o.tipo, o.seed, o.proporcao, (o.cores || []).join()].join('|');
+  if (!(key in artIds)) { const id = 'p' + Object.keys(artIds).length; artIds[key] = id; artQ.push({id, o:{tipo:o.tipo, seed:o.seed, proporcao:o.proporcao, cores:o.cores}}); setTimeout(artNext, 0); }
+  return artIds[key];
+}
+function art(o) {
+  const id = artId(o);
+  return `<img data-art="${id}" src="${artCache[id] || BLANK}" alt="${esc(o.titulo || 'Pintura de exemplo')}" style="background:${esc((o.cores || ['#ddd'])[0])}">`;
+}
+/* Retrato pintado pincelada a pincelada (exemplo, substitua por CONFIG.retrato) */
+function portrait(id) {
+  const r = rng(77);
+  const C = {bg:['#e3a63f','#efc46a','#d18a2e','#f3d48c','#c97c25'], hair:['#2a1d18','#3d2b22','#1a1210','#523a2b'], shirt:['#2433c9','#3b4ad8','#1a258f','#5262e3'], skin:['#d9a07c','#e8b996','#c4835f','#f1cfae','#b8714f']};
+  const S = {bg:'M0 0H400V500H0Z', hair:'M118 255C104 130 160 70 208 70C268 72 304 128 296 262C294 322 304 360 316 384L96 384C112 340 124 300 118 255Z', shirt:'M30 500C45 405 110 355 172 338L238 338C300 355 360 405 372 500Z', skin:'M205 104C246 104 268 140 268 188C268 240 242 276 205 276C168 276 142 240 142 188C142 140 164 104 205 104ZM180 262L232 262L238 342L172 342Z'};
+  const B = {bg:[0,0,400,500,95,12,22,-.6], hair:[90,62,230,330,80,6,11,1.45], shirt:[30,330,345,170,60,8,14,-.3], skin:[136,98,138,250,95,5,9,1.2]};
+  const T = {bg:[0,1], hair:[.8,.9], shirt:[1.1,.8], skin:[1.6,1]};
+  let defs = '', s = '';
+  for (const k of ['bg','hair','shirt','skin']) {
+    const [bx,by,bw,bh,n,w0,w1,ang] = B[k], [t0,dur] = T[k];
+    defs += `<clipPath id="${id}${k}"><path d="${S[k]}"/></clipPath>`;
+    s += `<path class="base" d="${S[k]}" fill="${C[k][0]}" style="animation-delay:${(t0 + dur * .55).toFixed(2)}s"/><g clip-path="url(#${id}${k})">`;
+    for (let i = 0; i < n; i++) {
+      const x = bx + r() * bw, y = by + r() * bh, len = (k === 'skin' ? 22 + r() * 50 : k === 'hair' ? 40 + r() * 120 : 35 + r() * 80), a = ang + (r() - .5) * .9;
+      const dx = Math.cos(a) * len, dy = Math.sin(a) * len, bend = (r() - .5) * 30;
+      s += `<path class="s" pathLength="1" d="M${x.toFixed(0)} ${y.toFixed(0)}q${(dx/2 - dy*bend/len).toFixed(0)} ${(dy/2 + dx*bend/len).toFixed(0)} ${dx.toFixed(0)} ${dy.toFixed(0)}" stroke="${C[k][i % C[k].length]}" stroke-width="${(w0 + r() * w1).toFixed(0)}" stroke-linecap="round" fill="none" style="animation-delay:${(t0 + r() * dur).toFixed(2)}s"/>`;
+    }
+    s += '</g>';
+  }
+  const F = [['M146 168C160 118 214 98 262 140', C.hair[0], 24, 2.5], ['M168 128C200 108 246 118 268 168', C.hair[3], 14, 2.6], ['M176 186q12 7 24 0', '#3a231a', 3.5, 2.8], ['M214 186q12 7 24 0', '#3a231a', 3.5, 2.85], ['M172 172q14 -7 28 -2', '#3a231a', 3, 2.9], ['M212 170q14 -5 28 2', '#3a231a', 3, 2.95], ['M206 194q-7 22 3 30', '#9c5a40', 3, 3], ['M190 242q16 9 32 0', '#a8463a', 4, 3.1], ['M240 214a14 10 0 1 0 1 0', '#e8907a', 10, 3.15]];
+  s += F.map(([d, c, w, t]) => `<path class="s" pathLength="1" d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none" opacity=".9" style="animation-delay:${t}s"/>`).join('');
+  const fid = artId({tipo:'retrato', seed:77, proporcao:1.25});
+  s += `<image class="fin" data-art="${fid}" href="${artCache[fid] || BLANK}" x="0" y="0" width="400" height="500" preserveAspectRatio="xMidYMid slice"/>`;
+  return `<svg class="pt" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Retrato pintado de exemplo"><defs>${defs}</defs>${s}</svg>`;
+}
+
+const pic = o => o.foto ? `<img src="${esc(o.foto)}" alt="${esc(o.titulo)}" loading="lazy">` : art(o);
+const ratio = o => `aspect-ratio:1/${o.proporcao || 1.25}`;
+const meta = o => `${esc(o.ano)} · ${esc(o.tecnica)} · <span style="white-space:nowrap">${esc(o.medidas)}</span>`;
+const mat = o => /Desenho|Aquarela/.test(o.cat || '') || o.tipo === 'desenho' ? ' mat' : '';
+const palC = i => CONFIG.paleta[i % CONFIG.paleta.length][1];
+
+/* Textos */
+$('navName').textContent = CONFIG.nome; $('heroName').textContent = CONFIG.nome; $('heroHi').textContent = CONFIG.saudacao;
+$('heroRole').textContent = CONFIG.funcao; $('heroStm').textContent = CONFIG.frase; $('heroCap').textContent = CONFIG.legendaRetrato;
+document.title = CONFIG.nome + ' · Portfólio';
+$('pal').innerHTML = CONFIG.paleta.map(([n, c], i) => `<div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C36 ${2 + i} 46 11 44 24C43 37 ${32 - i} 46 21 44C9 43 2 33 4 21C5 ${10 + i} 13 4 24 3Z" fill="${esc(c)}" stroke="rgba(0,0,0,.18)"/><path d="M14 14c4-3 8-4 11-4" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round" fill="none"/></svg>${esc(n)}</div>`).join('');
+$('facts').innerHTML = CONFIG.resumo.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v.replace('{n}', CONFIG.obras.length))}</dd></div>`).join('');
+
+function renderHeroPortrait() {
+  $('heroPortrait').innerHTML = `<button class="swap" type="button" data-sw="retrato">Trocar foto</button>` + (CONFIG.retrato ? `<img src="${esc(CONFIG.retrato)}" alt="Retrato de ${esc(CONFIG.nome)}">` : portrait('h'));
+}
+function paintHero() { const p = $('heroPortrait').querySelector('.pt'); if (p) { p.classList.remove('go', 'done'); void p.getBoundingClientRect(); p.classList.add('go'); } }
+
+/* Filtros e grelha */
+const cats = ['Todas', ...new Set(CONFIG.obras.map(o => o.cat))];
+let cat = 'Todas';
+function renderGrid() {
+  $('chips').innerHTML = cats.map((c, i) => `<button class="chip" type="button" aria-pressed="${c === cat}" data-c="${esc(c)}"><i style="--c:${i ? palC(i - 1) : 'currentColor'}"></i>${esc(c)}</button>`).join('');
+  const list = CONFIG.obras.map((o, i) => [o, i]).filter(([o]) => cat === 'Todas' || o.cat === cat);
+  $('count').textContent = list.length + (list.length === 1 ? ' trabalho selecionado' : ' trabalhos selecionados') + ', de 2023 a 2025.';
+  $('grid').innerHTML = list.map(([o, i]) => `<figure class="work" style="margin-inline:0"><button class="swap" type="button" data-sw="o${i}">Trocar foto</button><button class="hung" type="button" data-i="${i}"><div class="frame${mat(o)}" style="${ratio(o)}">${pic(o)}</div><figcaption class="label"><strong>${esc(o.titulo)}</strong>${meta(o)}</figcaption></button></figure>`).join('');
+}
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = b.dataset.c; renderGrid(); } });
+
+/* Processo */
+const p = CONFIG.processo;
+$('caseTitle').textContent = p.titulo; $('caseIntro').textContent = p.intro; $('caseLearn').textContent = p.aprendi;
+$('steps').innerHTML = p.passos.map((s, i) => `<div class="step"><div class="frame"><div class="tape"></div>${pic({ ...s, proporcao: 1.25 })}</div><h3>${i + 1}. ${esc(s.titulo)}</h3><p>${esc(s.texto)}</p></div>`).join('');
+
+/* Sobre */
+$('bio').innerHTML = CONFIG.bio.map(t => `<p class="t">${esc(t)}</p>`).join('');
+$('stmt').textContent = CONFIG.declaracao; $('motiv').textContent = CONFIG.motivacao; $('sign').textContent = CONFIG.nome.split(' ')[0];
+
+/* Percurso */
+const tl = a => a.map(([y, t, s]) => `<li><span class="y">${esc(y)}</span><div>${esc(t)}<small>${esc(s)}</small></div></li>`).join('');
+$('tlForm').innerHTML = tl(CONFIG.formacao); $('tlExpo').innerHTML = tl(CONFIG.exposicoes);
+$('skills').innerHTML = CONFIG.competencias.map(([k, v], j) => `<div><span>${esc(k)}</span><ul>${v.map((x, i) => `<li><i style="--c:${palC(i + j)}"></i>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* Contato */
+$('mail').textContent = CONFIG.email;
+$('ct').innerHTML = [['Instagram', `<a href="${esc(CONFIG.instagramUrl)}" target="_blank" rel="noopener">${esc(CONFIG.instagram)}</a>`], ['Cidade', esc(CONFIG.cidade)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+if (CONFIG.cv) $('cvLink').href = CONFIG.cv; else $('cvLink').hidden = true;
+$('foot').textContent = '© ' + new Date().getFullYear() + ' ' + CONFIG.nome;
+$('copyMail').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(CONFIG.email); $('copied').textContent = 'E-mail copiado.'; }
+  catch (e) { $('copied').textContent = 'Copie à mão: ' + CONFIG.email; }
+});
+
+/* Visualizador */
+let cur = 0;
+function openLb(i) {
+  cur = (i + CONFIG.obras.length) % CONFIG.obras.length; const o = CONFIG.obras[cur];
+  $('lbPic').innerHTML = pic(o); $('lbT').textContent = o.titulo; $('lbM').innerHTML = meta(o); $('lbD').textContent = o.desc;
+  $('lb').classList.add('open'); document.body.style.overflow = 'hidden'; $('lbX').focus();
+}
+function closeLb() { $('lb').classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('click', e => { if (e.target.closest('[data-sw]')) return; const h = e.target.closest('.hung[data-i]'); if (h) openLb(+h.dataset.i); });
+$('lbX').addEventListener('click', closeLb);
+$('lbP').addEventListener('click', () => openLb(cur - 1));
+$('lbN').addEventListener('click', () => openLb(cur + 1));
+$('lb').addEventListener('click', e => { if (e.target === $('lb')) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!$('lb').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') openLb(cur - 1); if (e.key === 'ArrowRight') openLb(cur + 1);
+});
+
+/* Testar com fotos próprias */
+let target = null;
+$('editBtn').addEventListener('click', () => {
+  const on = document.body.classList.toggle('edit');
+  $('editBtn').setAttribute('aria-pressed', on); $('editBtn').textContent = on ? 'Concluir' : 'Testar com minhas fotos';
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-sw]'); if (b) { target = b.dataset.sw; $('fileIn').value = ''; $('fileIn').click(); } });
+$('fileIn').addEventListener('change', () => {
+  const f = $('fileIn').files[0]; if (!f || !target) return;
+  const url = URL.createObjectURL(f);
+  if (target === 'retrato') { CONFIG.retrato = url; renderHeroPortrait(); }
+  else { CONFIG.obras[+target.slice(1)].foto = url; renderGrid(); }
+});
+
+renderHeroPortrait(); renderGrid();
+window.__introOk = true;
+
+/* ===== Som ambiente, gerado no navegador ===== */
+const Snd = {
+  ctx: null, on: false,
+  init() {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return false;
+    const c = this.ctx = new A(); this.master = c.createGain(); this.master.gain.value = 0; this.master.connect(c.destination);
+    const len = c.sampleRate * 3.4, buf = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    this.verb = c.createConvolver(); this.verb.buffer = buf; const vg = c.createGain(); vg.gain.value = .6; this.verb.connect(vg); vg.connect(this.master);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650; lp.Q.value = .6;
+    const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = .06; lg.gain.value = 320; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+    const g = c.createGain(); g.gain.value = .15; lp.connect(g); g.connect(this.master); g.connect(this.verb);
+    [146.83, 220, 329.63, 369.99, 554.37].forEach((f, i) => [-5, 5].forEach(dt => { const o = c.createOscillator(), og = c.createGain(); o.type = i < 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = dt; og.gain.value = i < 2 ? .2 : .1; o.connect(og); og.connect(lp); o.start(); }));
+    return true;
+  },
+  start() { if (!this.ctx && !this.init()) return false; this.ctx.resume(); this.on = true; const t = this.ctx.currentTime; this.master.gain.cancelScheduledValues(t); this.master.gain.setTargetAtTime(.85, t, .9); return true; },
+  stop(fade = .5) { if (!this.ctx) return; this.on = false; const t = this.ctx.currentTime; this.master.gain.cancelScheduledValues(t); this.master.gain.setTargetAtTime(0, t, fade); setTimeout(() => { if (!this.on) this.ctx.suspend(); }, fade * 6000); },
+  chime(f) {
+    if (!this.on) return; const c = this.ctx, t = c.currentTime;
+    [[1, .11, 3], [2.76, .035, 1.8], [5.4, .012, 1]].forEach(([m, v, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(this.master); g.connect(this.verb); o.start(t); o.stop(t + d + .1); });
+  },
+  brush() {
+    if (!this.on) return; const c = this.ctx, t = c.currentTime, n = c.sampleRate * .5, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random() * 1600; bp.Q.value = .9;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t + .12); g.gain.linearRampToValueAtTime(0, t + .45);
+    s.connect(bp); bp.connect(g); g.connect(this.master); s.start(t);
+  }
+};
+let soundWanted = false;
+function sndUi() { $('isnd').setAttribute('aria-pressed', Snd.on); $('isndL').textContent = Snd.on ? 'Som ligado' : 'Ligar som'; $('isndW').style.opacity = Snd.on ? 1 : .25; }
+$('isnd').addEventListener('click', () => { if (Snd.on) { Snd.stop(); soundWanted = false; } else { soundWanted = Snd.start(); } sndUi(); });
+
+/* ===== Abertura cinematográfica ===== */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = $('stage'), intro = $('intro');
+let camT = '', skipped = false, running = false, pieces = [];
+const PR = {x:220, y:190, w:520, h:650};
+const FACE = {x:PR.x + 140 * 1.3, y:PR.y + 96 * 1.3, w:130 * 1.3, h:190 * 1.3};
+function buildStage() {
+  const rest = CONFIG.obras.filter(o => o.destaque).slice(0, 3).concat(CONFIG.obras.filter(o => !o.destaque).slice(0, 2));
+  let x = PR.x + PR.w + 200;
+  pieces = rest.map(o => { let w = 440, h = 440 * (o.proporcao || 1.25); if (h > 600) { h = 600; w = 600 / (o.proporcao || 1.25); } const q = {o, x, y:515 - h / 2, w, h}; x += w + 190; return q; });
+  stage.style.width = (x + 40) + 'px';
+  const spot = q => `<div class="spot" style="left:${q.x - q.w * .45}px;top:${q.y - 190}px;width:${q.w * 1.9}px;height:${q.h + 420}px"></div>`;
+  let h = `<div class="floor"></div>` + spot(PR);
+  h += `<div class="ip" style="left:${PR.x}px;top:${PR.y}px;width:${PR.w}px;height:${PR.h}px;padding:0">${CONFIG.retrato ? `<img src="${esc(CONFIG.retrato)}" alt="">` : portrait('i')}</div>`;
+  h += `<div class="ilab" style="left:${PR.x}px;top:${PR.y + PR.h + 22}px"><b>${esc(CONFIG.nome)}</b>${esc(CONFIG.legendaRetrato)}</div>`;
+  h += pieces.map((q, i) => spot(q) + `<div class="ip wk" data-k="${i}" style="${mat(q.o) ? '' : 'padding:0;'}left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px;clip-path:inset(0 100% 0 0)">${pic(q.o)}</div>`).join('');
+  stage.innerHTML = h;
+  $('ihi').textContent = CONFIG.saudacao;
+  $('iname').innerHTML = CONFIG.nome.split(' ').map(w => `<span class="w">${[...w].map((c, i) => `<span class="c" style="transition-delay:${i * 45}ms">${esc(c)}</span>`).join('')}</span>`).join('');
+  $('irole').textContent = CONFIG.funcao;
+}
+const cam = (r, f) => { const W = innerWidth, H = innerHeight, s = Math.min(W / r.w, H / r.h) * f; return `translate(${(W / 2 - (r.x + r.w / 2) * s).toFixed(1)}px,${(H / 2 - (r.y + r.h / 2) * s).toFixed(1)}px) scale(${s.toFixed(4)})`; };
+const E = 'cubic-bezier(.65,0,.3,1)';
+async function move(t, ms) { const a = stage.animate([{transform:camT}, {transform:t}], {duration:ms, easing:E, fill:'forwards'}); camT = t; await a.finished; stage.style.transform = t; a.cancel(); }
+const wait = ms => new Promise(res => setTimeout(res, ms));
+const chk = () => { if (skipped) throw 0; };
+function reveal(i, ms = 1000) { const el = stage.querySelector(`.wk[data-k="${i}"]`); if (el) el.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)'}], {duration:ms, easing:'cubic-bezier(.7,0,.2,1)', fill:'forwards'}); }
+function caption(t, m) {
+  const c = $('icap'); c.className = 'itx';
+  $('icapT').innerHTML = t.split(' ').map(w => `<span class="w">${[...w].map((ch, i) => `<span class="c" style="transition-delay:${i * 25}ms">${esc(ch)}</span>`).join('')}</span>`).join('');
+  $('icapM').textContent = m; void c.offsetWidth; c.classList.add('show');
+}
+const NOTES = [587.33, 659.25, 739.99, 880, 987.77];
+async function runIntro() {
+  if (running) return; running = true; skipped = false;
+  document.documentElement.classList.add('intro-on'); intro.style.opacity = 1;
+  if (soundWanted) Snd.start(); sndUi();
+  buildStage(); $('ititle').className = 'itx'; $('icap').className = 'itx';
+  stage.style.transform = camT = cam(FACE, .98);
+  $('ibar').animate([{width:'0%'}, {width:'100%'}], {duration:6400 + Math.min(3, pieces.length) * 2300 + 4400, fill:'forwards'});
+  try {
+    $('iblack').animate([{opacity:1}, {opacity:0}], {duration:1300, fill:'forwards'});
+    const pt = stage.querySelector('.pt'); if (pt) pt.classList.add('go');
+    for (let i = 0; i < 6; i++) setTimeout(() => Snd.brush(), 200 + i * 480);
+    await wait(1300); chk();
+    $('ititle').classList.add('show');
+    await wait(2400); chk();
+    $('ititle').classList.add('out');
+    await move(cam(PR, .8), 2000); chk();
+    for (let i = 0; i < Math.min(3, pieces.length); i++) {
+      const q = pieces[i];
+      caption(q.o.titulo, `${q.o.ano} · ${q.o.tecnica} · ${q.o.medidas}`);
+      setTimeout(() => { reveal(i); Snd.chime(NOTES[i]); }, 700);
+      await move(cam({x:q.x - 40, y:q.y - 40, w:q.w + 80, h:q.h + 300}, .9), 1400); chk();
+      await wait(900); chk();
+    }
+    $('icap').className = 'itx out';
+    for (let i = 3; i < pieces.length; i++) setTimeout(() => { reveal(i, 1200); Snd.chime(NOTES[i]); }, 300 + (i - 3) * 300);
+    const last = pieces[pieces.length - 1] || PR;
+    await move(cam({x:PR.x - 60, y:120, w:last.x + last.w - PR.x + 120, h:950}, .96), 2200); chk();
+    $('ititle').className = 'itx'; void $('ititle').offsetWidth; $('ititle').classList.add('show');
+    Snd.chime(440); setTimeout(() => Snd.chime(554.37), 180);
+    await wait(2400); chk();
+  } catch (e) {}
+  endIntro();
+}
+async function endIntro() {
+  if (!running) return; running = false; skipped = true;
+  Snd.stop(.6);
+  const a = intro.animate([{opacity:1}, {opacity:0}], {duration:800, easing:'ease', fill:'forwards'});
+  stage.animate([{transform:camT}, {transform:camT + ' scale(1.06)'}], {duration:800, fill:'forwards'});
+  scrollTo(0, 0); setTimeout(paintHero, 250);
+  await a.finished;
+  document.documentElement.classList.remove('intro-on');
+  stage.getAnimations().forEach(x => x.cancel()); a.cancel();
+}
+$('iskip').addEventListener('click', endIntro);
+document.addEventListener('keydown', e => { if (running && (e.key === 'Escape' || e.key === 'Enter')) endIntro(); });
+$('replay').addEventListener('click', () => { if (!reduce) runIntro(); });
+
+/* Obras surgem ao rolar */
+if ('IntersectionObserver' in window && !reduce) {
+  document.body.classList.add('rv');
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:0, rootMargin:'0px 0px 12% 0px'});
+  const watch = () => document.querySelectorAll('.work:not(.in)').forEach(el => io.observe(el));
+  watch(); new MutationObserver(watch).observe($('grid'), {childList:true});
+}
+if (reduce) { document.documentElement.classList.remove('intro-on'); document.querySelectorAll('.pt').forEach(x => x.classList.add('done')); }
+else runIntro();
+}
+</script>
+</body>
+</html>

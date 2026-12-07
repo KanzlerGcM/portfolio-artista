@@ -1,0 +1,4 @@
+Coloque aqui as fotos das obras e o seu retrato.
+Depois, no fim do index.html, no bloco CONFIG, escreva por exemplo:
+  foto: "img/mare-baixa.jpg"
+  retrato: "img/eu.jpg"
