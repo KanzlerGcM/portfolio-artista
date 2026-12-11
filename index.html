@@ -873,18 +873,15 @@ function buildScenes() {
 }
 function buildStage() {
   const rest = CONFIG.obras.filter(o => o.destaque).slice(0, 3).concat(CONFIG.obras.filter(o => !o.destaque).slice(0, 2));
-  let x = PR.x + PR.w + 200;
+  let x = PR.x;
   pieces = rest.map(o => { let w = 440, h = 440 * (o.proporcao || 1.25); if (h > 600) { h = 600; w = 600 / (o.proporcao || 1.25); } const q = {o, x, y:515 - h / 2, w, h}; x += w + 190; return q; });
   stage.style.width = (x + 40) + 'px';
   const spot = (q, k) => `<div class="spot" data-l="${k}" style="left:${q.x - q.w * .45}px;top:${q.y - 190}px;width:${q.w * 1.9}px;height:${q.h + 420}px"></div>`;
   const refl = (q, inner, k) => { const top = 2 * 905 - (q.y + q.h); return `<div class="refl" data-l="${k}" style="left:${q.x}px;top:${top}px;width:${q.w}px;height:${q.h}px">${inner}</div>`; };
-  let h = `<div class="floor"></div><div class="bench"></div>` + spot(PR, 0);
-  h += `<div class="ip" data-l="0" style="left:${PR.x}px;top:${PR.y}px;width:${PR.w}px;height:${PR.h}px;padding:0">${CONFIG.retrato ? `<img src="${esc(CONFIG.retrato)}" alt="">` : portrait('i')}</div>`;
-  h += `<div class="ilab" style="left:${PR.x}px;top:${PR.y + PR.h + 22}px"><b>${esc(CONFIG.nome)}</b>${esc(CONFIG.legendaRetrato)}</div>`;
+  let h = `<div class="floor"></div><div class="bench"></div>`;
   h += pieces.map((q, i) => spot(q, i + 1) + `<div class="ip" data-l="${i + 1}" style="${mat(q.o) ? '' : 'padding:0;'}left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px">${pic(q.o)}</div>` + refl(q, pic(q.o), i + 1)).join('');
-  h += refl(PR, CONFIG.retrato ? `<img src="${esc(CONFIG.retrato)}" alt="">` : '', 0);
+
   stage.innerHTML = h;
-  const pt = stage.querySelector('.pt'); if (pt) pt.classList.add('done');
   $('ihi').textContent = CONFIG.saudacao;
   $('iname').innerHTML = CONFIG.nome.split(' ').map(w => `<span class="w">${[...w].map((c, i) => `<span class="c" style="transition-delay:${i * 45}ms">${esc(c)}</span>`).join('')}</span>`).join('');
   $('irole').textContent = CONFIG.funcao;
@@ -905,7 +902,7 @@ function caption(t, m) {
 }
 const NOTES = [293.66, 349.23, 440, 523.25, 587.33];
 const allLast = () => pieces[pieces.length - 1] || PR;
-const overview = () => { const l = allLast(); return cam({x:PR.x - 60, y:120, w:l.x + l.w - PR.x + 120, h:950}, .96); };
+const overview = () => { const l = allLast(), f = pieces[0] || PR; return cam({x:f.x - 60, y:120, w:l.x + l.w - f.x + 120, h:950}, .96); };
 async function runIntro() {
   if (running) return; running = true; skipped = false;
   document.documentElement.classList.add('intro-on'); intro.style.opacity = 1;
@@ -940,8 +937,7 @@ async function runIntro() {
     await wait(3500); chk();
     camT = overview(); stage.style.transform = camT; show(stage, 700); hide(hall, 800); iRain.mode('rain');
     await wait(700); chk();
-    const n = pieces.length + 1;
-    for (let k = 0; k < n; k++) { stage.querySelectorAll(`[data-l="${k}"]`).forEach(e => e.classList.add('lit')); Snd.click(); await wait(260); chk(); }
+    for (let k = 1; k <= pieces.length; k++) { stage.querySelectorAll(`[data-l="${k}"]`).forEach(e => e.classList.add('lit')); Snd.click(); await wait(260); chk(); }
     await wait(300); chk();
     for (let i = 0; i < Math.min(3, pieces.length); i++) {
       const q = pieces[i];
