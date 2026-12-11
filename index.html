@@ -59,6 +59,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sodium);outline-off
 .ip svg,.ip img{width:100%;height:100%;display:block;object-fit:cover}
 .ilab{position:absolute;font:15px/1.4 "Special Elite",monospace;color:#9ba1ab}
 .ilab b{display:block;font:900 24px "Big Shoulders Display",sans-serif;text-transform:uppercase;color:var(--ink)}
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden}
+.sc .ly{position:absolute;inset:0;will-change:transform}
+.sc svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sc .fog{background:linear-gradient(180deg,transparent 52%,rgba(130,140,160,.16) 78%,rgba(10,11,14,.55))}
+.leafL,.leafR{transform-box:fill-box}
+.leafL{transform-origin:left center}
+.leafR{transform-origin:right center}
+.fl{animation:flk 1.7s ease-in-out infinite alternate}
+@keyframes flk{from{opacity:.55}to{opacity:1}}
+.ip::after{content:"";position:absolute;inset:0;background:#000;opacity:.86;transition:opacity .7s ease}
+.ip.lit::after{opacity:0}
+.spot{opacity:0;transition:opacity .7s ease}
+.spot.lit{opacity:1}
 #irain{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #iflash{position:absolute;inset:0;z-index:2;background:#dfe8ff;opacity:0;pointer-events:none;mix-blend-mode:screen}
 #intro::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 48%,rgba(0,0,0,.85))}
@@ -81,7 +94,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sodium);outline-off
 #iblack{position:absolute;inset:0;z-index:5;background:#000;pointer-events:none}
 </style>
 <div id="intro" aria-label="Abertura animada do portfólio">
-  <div id="stage"></div>
+  <div class="sc" id="scCity"></div><div class="sc" id="scDoor"></div><div class="sc" id="scHall"></div>
+  <div id="stage" style="opacity:0"></div>
   <canvas id="irain" aria-hidden="true"></canvas>
   <div id="iflash"></div>
   <div class="itx" id="ititle"><p class="hi" id="ihi"></p><h2 id="iname"></h2><p id="irole"></p></div>
@@ -674,6 +688,24 @@ const Snd = {
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .06); g.gain.exponentialRampToValueAtTime(.001, t + 3.6);
     s.connect(f); f.connect(g); g.connect(this.master); g.connect(this.verb); s.start(t); s.stop(t + 3.8);
   },
+  boom() {
+    if (!this.on) return; const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(38, t + 1.4);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.7, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + 2.2);
+    o.connect(g); g.connect(this.master); g.connect(this.verb); o.start(t); o.stop(t + 2.3);
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), sg = c.createGain(); s.buffer = this.noise; f.type = 'bandpass'; f.frequency.setValueAtTime(320, t); f.frequency.linearRampToValueAtTime(180, t + 1.6); f.Q.value = 8;
+    sg.gain.setValueAtTime(0, t); sg.gain.linearRampToValueAtTime(.18, t + .4); sg.gain.linearRampToValueAtTime(0, t + 1.7); s.connect(f); f.connect(sg); sg.connect(this.master); sg.connect(this.verb); s.start(t); s.stop(t + 1.8);
+  },
+  step(i) {
+    if (!this.on) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noise; f.type = 'lowpass'; f.frequency.value = 520 + (i % 2) * 90; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.55, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+    s.connect(f); f.connect(g); g.connect(this.master); g.connect(this.verb); s.start(t, Math.random()); s.stop(t + .25);
+  },
+  click() {
+    if (!this.on) return; const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = 'square'; o.frequency.value = 140; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .08);
+    o.connect(g); g.connect(this.master); g.connect(this.verb); o.start(t); o.stop(t + .1);
+  },
   brush() {
     if (!this.on) return; const c = this.ctx, t = c.currentTime, n = c.sampleRate * .5, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
@@ -719,70 +751,157 @@ const iRain = makeRain($('irain'), 5200), hRain = makeRain($('sky'), 7000);
 const hio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? hRain.start() : hRain.stop())); hio.observe($('topo'));
 function flash() { $('iflash').animate([{opacity:0}, {opacity:.8, offset:.06}, {opacity:.05, offset:.18}, {opacity:.55, offset:.28}, {opacity:0}], {duration:950, easing:'ease-out'}); Snd.thunder(); }
 
-/* ===== Abertura cinematográfica ===== */
+/* ===== Abertura: cidade → portal → hall → galeria ===== */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage = $('stage'), intro = $('intro');
-let camT = '', skipped = false, running = false, pieces = [];
+let camT = '', skipped = false, running = false, pieces = [], built = false;
 const PR = {x:220, y:190, w:520, h:650};
-const FACE = {x:PR.x + 140 * 1.3, y:PR.y + 96 * 1.3, w:130 * 1.3, h:190 * 1.3};
+const parch = (x, y, w, h) => `M${x} ${y + h}V${y + w * .55}Q${x} ${y + w * .08} ${x + w / 2} ${y - w * .32}Q${x + w} ${y + w * .08} ${x + w} ${y + w * .55}V${y + h}Z`;
+const SV = (inner, defs = '') => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${inner}</svg>`;
+function gothRow(r, y0, x0, x1, hMin, hMax, fill, winP) {
+  let d = '', win = '', x = x0;
+  while (x < x1) {
+    const w = 50 + r() * 100, h = hMin + r() * (hMax - hMin), top = y0 - h, k = r();
+    d += `M${x.toFixed(0)} ${y0}V${top.toFixed(0)}H${(x + w).toFixed(0)}V${y0}Z`;
+    if (k < .35) d += `M${(x + w * .2).toFixed(0)} ${top}L${(x + w / 2).toFixed(0)} ${(top - h * .5).toFixed(0)}L${(x + w * .8).toFixed(0)} ${top}Z`;
+    else if (k < .6) [0, .78].forEach(o => { const tx = x + w * o, tw = w * .22; d += `M${tx.toFixed(0)} ${top + 1}V${(top - h * .14).toFixed(0)}L${(tx + tw / 2).toFixed(0)} ${(top - h * .36).toFixed(0)}L${(tx + tw).toFixed(0)} ${(top - h * .14).toFixed(0)}V${top + 1}Z`; });
+    else if (k < .75) d += `M${(x + w * .3).toFixed(0)} ${top + 1}V${(top - h * .12).toFixed(0)}Q${(x + w / 2).toFixed(0)} ${(top - h * .3).toFixed(0)} ${(x + w * .7).toFixed(0)} ${(top - h * .12).toFixed(0)}V${top + 1}Z`;
+    for (let wy = top + 14; wy < y0 - 16; wy += 22) for (let wx = x + 10; wx < x + w - 12; wx += 16) if (r() < winP) win += `<path d="${parch(wx, wy, 7, 12)}" fill="#f2c35b" opacity="${(.4 + r() * .55).toFixed(2)}"/>`;
+    x += w - 4;
+  }
+  return `<path d="${d}" fill="${fill}"/>${win}`;
+}
+function museum() {
+  let s = '';
+  s += `<rect x="560" y="380" width="480" height="380" fill="#0d1018"/>`;
+  [[490, 120], [1010, 120]].forEach(([tx, tw]) => {
+    s += `<rect x="${tx}" y="200" width="${tw}" height="560" fill="#0b0e15"/><path d="M${tx - 6} 200L${tx + tw / 2} 40L${tx + tw + 6} 200Z" fill="#0b0e15"/>`;
+    [tx - 4, tx + tw - 14].forEach(px => { s += `<path d="M${px} 210V170L${px + 9} 140L${px + 18} 170V210Z" fill="#0b0e15"/>`; });
+    for (let i = 0; i < 4; i++) s += `<path d="${parch(tx + tw / 2 - 14, 260 + i * 120, 28, 62)}" fill="#f2c35b" opacity="${.35 + (i % 2) * .4}"/>`;
+  });
+  s += `<path d="M590 384L800 240L1010 384Z" fill="#0d1018"/>`;
+  s += `<circle cx="800" cy="340" r="50" fill="#f2c35b" opacity=".9"/><circle cx="800" cy="340" r="50" fill="none" stroke="#0d1018" stroke-width="6"/>`;
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; s += `<path d="M800 340L${(800 + Math.cos(a) * 50).toFixed(1)} ${(340 + Math.sin(a) * 50).toFixed(1)}" stroke="#0d1018" stroke-width="4"/>`; }
+  s += `<circle cx="800" cy="340" r="15" fill="#c9792a" stroke="#0d1018" stroke-width="4"/>`;
+  [610, 670, 890, 950].forEach(x => { s += `<path d="${parch(x, 450, 36, 130)}" fill="#f2c35b" opacity=".55"/>`; });
+  [70, 52, 34].forEach((p, i) => { s += `<path d="${parch(800 - p, 610 - p * .3, p * 2, 150 + p * .3)}" fill="none" stroke="${['#1e2330', '#262c3a', '#2f3646'][i]}" stroke-width="10"/>`; });
+  s += `<path d="${parch(766, 640, 68, 120)}" fill="url(#door)"/><path d="M800 610V760" stroke="#5a3a1a" stroke-width="3"/>`;
+  s += `<text x="800" y="602" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="20" letter-spacing="7" fill="#b9a26c">GALERIA</text>`;
+  for (let i = 0; i < 4; i++) s += `<rect x="${720 - i * 30}" y="${760 + i * 8}" width="${160 + i * 60}" height="9" fill="${i % 2 ? '#0a0c12' : '#10131b'}"/>`;
+  return s;
+}
+function buildScenes() {
+  if (built) return; built = true;
+  const r = rng(13);
+  const defs = `<linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04050a"/><stop offset=".62" stop-color="#151b2c"/><stop offset="1" stop-color="#2b3140"/></linearGradient><radialGradient id="mg"><stop offset="0" stop-color="#cfd8e3" stop-opacity=".38"/><stop offset="1" stop-color="#cfd8e3" stop-opacity="0"/></radialGradient><linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#c06a20"/></linearGradient><radialGradient id="glw"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>`;
+  let clouds = ''; for (let i = 0; i < 7; i++) clouds += `<ellipse cx="${(r() * 1600).toFixed(0)}" cy="${(60 + r() * 260).toFixed(0)}" rx="${(160 + r() * 260).toFixed(0)}" ry="${(14 + r() * 26).toFixed(0)}" fill="#0a0d16" opacity=".75"/>`;
+  const sky = SV(`<rect width="1600" height="900" fill="url(#skg)"/><circle cx="1220" cy="170" r="230" fill="url(#mg)"/><circle cx="1220" cy="170" r="58" fill="#e9ecef"/>${clouds}`, defs);
+  const far = SV(gothRow(r, 720, -40, 1640, 140, 330, '#1b2131', .05) + `<rect y="718" width="1600" height="182" fill="#1b2131"/>`);
+  const mus = SV(museum() + `<rect y="788" width="1600" height="112" fill="#07080b"/><ellipse cx="800" cy="800" rx="160" ry="18" fill="#f2c35b" opacity=".2"/>`, defs);
+  const mid = SV(gothRow(r, 820, -40, 470, 260, 520, '#0a0c12', .08) + gothRow(r, 820, 1140, 1650, 260, 520, '#0a0c12', .08) + `<rect y="815" width="1600" height="85" fill="#06070a"/>`);
+  const lamp = (x, sc) => `<g transform="translate(${x} 900) scale(${sc})"><circle cx="0" cy="-520" r="130" fill="url(#glw)"/><rect x="-7" y="-500" width="14" height="500" fill="#030405"/><path d="M-30 -500h60l-12 -50h-36z" fill="#030405"/><rect x="-18" y="-545" width="36" height="40" fill="#f6d68a"/><path d="M-26 -548h52l-26 -26z" fill="#030405"/></g>`;
+  const garg = `<g fill="#030405"><path d="M0 900V430H230V470H270V900Z"/><path d="M60 430C70 380 110 360 150 368C180 340 210 350 222 372C240 368 262 380 262 400C238 396 228 404 232 430Z"/><path d="M150 372C140 330 160 300 190 300C178 320 182 340 196 352Z"/><path d="M60 430C40 410 20 418 6 404C24 400 38 392 56 404Z"/></g>`;
+  const near = SV(garg + lamp(1440, 1) + lamp(1250, .55), defs);
+  $('scCity').innerHTML = `<div class="ly" data-s="1.25">${sky}</div><div class="ly" data-s="1.9">${far}</div><div class="ly" data-s="7.5">${mus}</div><div class="ly" data-s="3.2" data-f="1">${mid}</div><div class="ly" data-s="5" data-f="1">${near}</div><div class="ly fog"></div>`;
+  let blocks = ''; for (let y = 0; y < 900; y += 46) for (let x = (y / 46) % 2 * 60; x < 1600; x += 120) blocks += `<rect x="${x}" y="${y}" width="118" height="44" fill="#141821" stroke="#0c0e14" stroke-width="2"/>`;
+  let archs = ''; [[340, '#1c212c'], [290, '#232937'], [240, '#2b3242'], [205, '#1a1f29']].forEach(([w, c]) => { archs += `<path d="${parch(800 - w, 360 - w * .55 + 140, w * 2, 900)}" fill="${c}"/>`; });
+  const plank = side => { let p = ''; for (let i = 1; i < 5; i++) p += `<path d="M${side ? 800 + i * 36 : 800 - i * 36} 160V900" stroke="#120c08" stroke-width="3"/>`; [420, 640, 840].forEach(y => { p += `<rect x="${side ? 800 : 620}" y="${y}" width="180" height="12" fill="#2e2820"/>`; }); return p; };
+  const doorDefs = defs + `<clipPath id="dop"><path d="${parch(620, 340, 360, 560)}"/></clipPath>`;
+  $('scDoor').innerHTML = SV(blocks + archs + `<path d="${parch(620, 340, 360, 560)}" fill="url(#door)"/><g clip-path="url(#dop)"><g class="leafL"><rect x="600" y="100" width="200" height="800" fill="#1d140d"/>${plank(0)}<circle cx="770" cy="640" r="16" fill="none" stroke="#5a4a32" stroke-width="5"/></g><g class="leafR"><rect x="800" y="100" width="200" height="800" fill="#1a120b"/>${plank(1)}<circle cx="830" cy="640" r="16" fill="none" stroke="#5a4a32" stroke-width="5"/></g></g><path class="rays" d="M640 900L800 380L960 900Z" fill="#ffd98a" opacity="0"/>`, doorDefs);
+  const VPX = 800, VPY = 470; let hall = `<rect width="1600" height="900" fill="#090b10"/><path d="M0 900L${VPX} ${VPY}L1600 900Z" fill="#141720"/>`;
+  for (let i = -10; i <= 20; i++) hall += `<path d="M${VPX} ${VPY}L${-800 + i * 160} 900" stroke="#1d212b" stroke-width="2"/>`;
+  for (let z = 1; z < 16; z++) hall += `<path d="M0 ${(VPY + 430 / z).toFixed(1)}H1600" stroke="#1d212b" stroke-width="${(2.4 / Math.sqrt(z)).toFixed(2)}"/>`;
+  hall += `<path d="${parch(VPX - 62, VPY - 60, 124, 104)}" fill="#f4dcaa"/><circle cx="${VPX}" cy="${VPY - 10}" r="150" fill="url(#glw)"/>`;
+  [[VPX - 44, VPY - 30, 22, 28], [VPX - 11, VPY - 34, 22, 22], [VPX + 22, VPY - 30, 20, 26]].forEach(([x, y, w, h], i) => { const c = (CONFIG.obras[i] || CONFIG.obras[0]).cores; hall += `<rect x="${x - 1.5}" y="${y - 1.5}" width="${w + 3}" height="${h + 3}" fill="#1a1410"/><rect x="${x}" y="${y}" width="${w}" height="${h * .55}" fill="${c[0]}"/><rect x="${x}" y="${y + h * .55}" width="${w}" height="${h * .45}" fill="${c[2] || c[1]}"/>`; });
+  for (let z = 10; z >= 1; z--) {
+    const f = 1 / z, w = 1500 * f, h = 1000 * f, bot = VPY + 430 * f, top = bot - h, pw = 90 * f, x0 = VPX - w / 2, t = (z - 1) / 9;
+    const col = `rgb(${Math.round(24 + t * 34)},${Math.round(27 + t * 36)},${Math.round(36 + t * 42)})`;
+    hall += `<path d="M${x0 - pw} ${bot}V${top + h * .38}Q${x0 - pw} ${top - h * .02} ${VPX} ${top - h * .22}Q${x0 + w + pw} ${top - h * .02} ${x0 + w + pw} ${top + h * .38}V${bot}H${x0 + w}V${top + h * .4}Q${x0 + w} ${top + h * .06} ${VPX} ${top - h * .1}Q${x0} ${top + h * .06} ${x0} ${top + h * .4}V${bot}Z" fill="${col}"/>`;
+    [x0 - pw * .1, x0 + w + pw * .1].forEach(sx => { hall += `<circle class="fl" cx="${sx.toFixed(1)}" cy="${(bot - h * .5).toFixed(1)}" r="${(70 * f).toFixed(1)}" fill="url(#glw)"/><circle cx="${sx.toFixed(1)}" cy="${(bot - h * .5).toFixed(1)}" r="${(7 * f).toFixed(1)}" fill="#ffd27a"/>`; });
+  }
+  $('scHall').innerHTML = SV(hall, defs);
+}
 function buildStage() {
   const rest = CONFIG.obras.filter(o => o.destaque).slice(0, 3).concat(CONFIG.obras.filter(o => !o.destaque).slice(0, 2));
   let x = PR.x + PR.w + 200;
   pieces = rest.map(o => { let w = 440, h = 440 * (o.proporcao || 1.25); if (h > 600) { h = 600; w = 600 / (o.proporcao || 1.25); } const q = {o, x, y:515 - h / 2, w, h}; x += w + 190; return q; });
   stage.style.width = (x + 40) + 'px';
-  const spot = q => `<div class="spot" style="left:${q.x - q.w * .45}px;top:${q.y - 190}px;width:${q.w * 1.9}px;height:${q.h + 420}px"></div>`;
-  let h = `<div class="floor"></div>` + spot(PR);
-  h += `<div class="ip" style="left:${PR.x}px;top:${PR.y}px;width:${PR.w}px;height:${PR.h}px;padding:0">${CONFIG.retrato ? `<img src="${esc(CONFIG.retrato)}" alt="">` : portrait('i')}</div>`;
+  const spot = (q, k) => `<div class="spot" data-l="${k}" style="left:${q.x - q.w * .45}px;top:${q.y - 190}px;width:${q.w * 1.9}px;height:${q.h + 420}px"></div>`;
+  let h = `<div class="floor"></div>` + spot(PR, 0);
+  h += `<div class="ip" data-l="0" style="left:${PR.x}px;top:${PR.y}px;width:${PR.w}px;height:${PR.h}px;padding:0">${CONFIG.retrato ? `<img src="${esc(CONFIG.retrato)}" alt="">` : portrait('i')}</div>`;
   h += `<div class="ilab" style="left:${PR.x}px;top:${PR.y + PR.h + 22}px"><b>${esc(CONFIG.nome)}</b>${esc(CONFIG.legendaRetrato)}</div>`;
-  h += pieces.map((q, i) => spot(q) + `<div class="ip wk" data-k="${i}" style="${mat(q.o) ? '' : 'padding:0;'}left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px;clip-path:inset(0 100% 0 0)">${pic(q.o)}</div>`).join('');
+  h += pieces.map((q, i) => spot(q, i + 1) + `<div class="ip" data-l="${i + 1}" style="${mat(q.o) ? '' : 'padding:0;'}left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px">${pic(q.o)}</div>`).join('');
   stage.innerHTML = h;
+  const pt = stage.querySelector('.pt'); if (pt) pt.classList.add('done');
   $('ihi').textContent = CONFIG.saudacao;
   $('iname').innerHTML = CONFIG.nome.split(' ').map(w => `<span class="w">${[...w].map((c, i) => `<span class="c" style="transition-delay:${i * 45}ms">${esc(c)}</span>`).join('')}</span>`).join('');
   $('irole').textContent = CONFIG.funcao;
 }
+const vb = (x, y) => { const W = innerWidth, H = innerHeight, s = Math.max(W / 1600, H / 900); return [(W - 1600 * s) / 2 + x * s, (H - 900 * s) / 2 + y * s]; };
 const cam = (r, f) => { const W = innerWidth, H = innerHeight, s = Math.min(W / r.w, H / r.h) * f; return `translate(${(W / 2 - (r.x + r.w / 2) * s).toFixed(1)}px,${(H / 2 - (r.y + r.h / 2) * s).toFixed(1)}px) scale(${s.toFixed(4)})`; };
 const E = 'cubic-bezier(.65,0,.3,1)';
 async function move(t, ms) { const a = stage.animate([{transform:camT}, {transform:t}], {duration:ms, easing:E, fill:'forwards'}); camT = t; await a.finished; stage.style.transform = t; a.cancel(); }
 const wait = ms => new Promise(res => setTimeout(res, ms));
 const chk = () => { if (skipped) throw 0; };
-function reveal(i, ms = 1000) { const el = stage.querySelector(`.wk[data-k="${i}"]`); if (el) el.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)'}], {duration:ms, easing:'cubic-bezier(.7,0,.2,1)', fill:'forwards'}); }
+const show = (el, ms = 600) => el.animate([{opacity:0}, {opacity:1}], {duration:ms, fill:'forwards'});
+const hide = (el, ms = 600) => el.animate([{opacity:1}, {opacity:0}], {duration:ms, fill:'forwards'});
+function zoomAt(el, x, y, s, ms, ease, fadeOut) { const [px, py] = vb(x, y); el.style.transformOrigin = `${px}px ${py}px`; return el.animate([{transform:'scale(1)', opacity:1}, {transform:`scale(${s})`, opacity:fadeOut ? 0 : 1}], {duration:ms, easing:ease, fill:'forwards'}); }
 function caption(t, m) {
   const c = $('icap'); c.className = 'itx';
   $('icapT').innerHTML = t.split(' ').map(w => `<span class="w">${[...w].map((ch, i) => `<span class="c" style="transition-delay:${i * 25}ms">${esc(ch)}</span>`).join('')}</span>`).join('');
   $('icapM').textContent = m; void c.offsetWidth; c.classList.add('show');
 }
 const NOTES = [293.66, 349.23, 440, 523.25, 587.33];
+const allLast = () => pieces[pieces.length - 1] || PR;
+const overview = () => { const l = allLast(); return cam({x:PR.x - 60, y:120, w:l.x + l.w - PR.x + 120, h:950}, .96); };
 async function runIntro() {
   if (running) return; running = true; skipped = false;
   document.documentElement.classList.add('intro-on'); intro.style.opacity = 1;
   if (soundWanted) Snd.start(); sndUi();
-  buildStage(); $('ititle').className = 'itx'; $('icap').className = 'itx';
-  stage.style.transform = camT = cam(FACE, .98);
-  $('ibar').animate([{width:'0%'}, {width:'100%'}], {duration:6400 + Math.min(3, pieces.length) * 2300 + 4400, fill:'forwards'});
+  buildScenes(); buildStage(); $('ititle').className = 'itx'; $('icap').className = 'itx';
+  const city = $('scCity'), door = $('scDoor'), hall = $('scHall');
+  [city, door, hall, stage].forEach(el => { el.getAnimations().forEach(a => a.cancel()); el.style.opacity = 0; });
+  city.querySelectorAll('.ly').forEach(l => { l.getAnimations().forEach(a => a.cancel()); l.style.opacity = 1; });
+  door.querySelectorAll('.leafL,.leafR,.rays').forEach(l => l.getAnimations().forEach(a => a.cancel()));
+  city.style.opacity = 1;
+  $('ibar').animate([{width:'0%'}, {width:'100%'}], {duration:23500, fill:'forwards'});
   try {
-    $('iblack').animate([{opacity:1}, {opacity:0}], {duration:1300, fill:'forwards'});
-    iRain.start(); setTimeout(flash, 500);
-    const pt = stage.querySelector('.pt'); if (pt) pt.classList.add('go');
-    for (let i = 0; i < 6; i++) setTimeout(() => Snd.brush(), 200 + i * 480);
+    $('iblack').animate([{opacity:1}, {opacity:0}], {duration:1400, fill:'forwards'});
+    iRain.start(); setTimeout(flash, 600);
+    await wait(1000); chk();
+    city.querySelectorAll('.ly[data-s]').forEach(l => zoomAt(l, 800, 700, +l.dataset.s, 4200, 'cubic-bezier(.5,0,.8,.6)', !!l.dataset.f));
+    await wait(3500); chk();
+    show(door, 700); hide(city, 900);
+    await wait(800); chk();
+    Snd.boom();
+    door.querySelector('.leafL').animate([{transform:'none'}, {transform:'scaleX(.06) skewY(-10deg)'}], {duration:1600, easing:'cubic-bezier(.5,0,.3,1)', fill:'forwards'});
+    door.querySelector('.leafR').animate([{transform:'none'}, {transform:'scaleX(.06) skewY(10deg)'}], {duration:1600, easing:'cubic-bezier(.5,0,.3,1)', fill:'forwards'});
+    door.querySelector('.rays').animate([{opacity:0}, {opacity:.22}], {duration:1400, delay:300, fill:'forwards'});
     await wait(1300); chk();
-    $('ititle').classList.add('show');
-    await wait(2400); chk();
-    $('ititle').classList.add('out');
-    await move(cam(PR, .8), 2000); chk();
+    zoomAt(door, 800, 560, 5, 1300, 'cubic-bezier(.6,0,.9,.5)', true); setTimeout(() => show(hall, 700), 500);
+    await wait(1200); chk();
+    for (let i = 0; i < 7; i++) setTimeout(() => Snd.step(i), i * 540);
+    zoomAt(hall, 800, 470, 6.5, 4000, 'cubic-bezier(.35,0,.65,1)', false);
+    setTimeout(() => { if (!skipped) $('ititle').classList.add('show'); }, 500);
+    setTimeout(() => { if (!skipped) $('ititle').classList.add('out'); }, 3000);
+    await wait(3500); chk();
+    camT = overview(); stage.style.transform = camT; show(stage, 700); hide(hall, 800);
+    await wait(700); chk();
+    const n = pieces.length + 1;
+    for (let k = 0; k < n; k++) { stage.querySelectorAll(`[data-l="${k}"]`).forEach(e => e.classList.add('lit')); Snd.click(); await wait(260); chk(); }
+    await wait(300); chk();
     for (let i = 0; i < Math.min(3, pieces.length); i++) {
       const q = pieces[i];
       caption(q.o.titulo, `${q.o.ano} · ${q.o.tecnica} · ${q.o.medidas}`);
-      setTimeout(() => { reveal(i); Snd.chime(NOTES[i]); }, 700);
-      await move(cam({x:q.x - 40, y:q.y - 40, w:q.w + 80, h:q.h + 300}, .9), 1400); chk();
-      await wait(900); chk();
+      setTimeout(() => Snd.chime(NOTES[i]), 600);
+      await move(cam({x:q.x - 40, y:q.y - 40, w:q.w + 80, h:q.h + 300}, .9), 1300); chk();
+      await wait(700); chk();
     }
     $('icap').className = 'itx out';
-    for (let i = 3; i < pieces.length; i++) setTimeout(() => { reveal(i, 1200); Snd.chime(NOTES[i]); }, 300 + (i - 3) * 300);
-    const last = pieces[pieces.length - 1] || PR;
-    await move(cam({x:PR.x - 60, y:120, w:last.x + last.w - PR.x + 120, h:950}, .96), 2200); chk();
+    await move(overview(), 2000); chk();
     $('ititle').className = 'itx'; void $('ititle').offsetWidth; $('ititle').classList.add('show');
     flash(); Snd.chime(146.83); setTimeout(() => Snd.chime(174.61), 180);
-    await wait(2400); chk();
+    await wait(2000); chk();
   } catch (e) {}
   endIntro();
 }
@@ -790,11 +909,10 @@ async function endIntro() {
   if (!running) return; running = false; skipped = true;
   Snd.stop(.6); setTimeout(() => iRain.stop(), 900);
   const a = intro.animate([{opacity:1}, {opacity:0}], {duration:800, easing:'ease', fill:'forwards'});
-  stage.animate([{transform:camT}, {transform:camT + ' scale(1.06)'}], {duration:800, fill:'forwards'});
   scrollTo(0, 0); setTimeout(paintHero, 250);
   await a.finished;
   document.documentElement.classList.remove('intro-on');
-  stage.getAnimations().forEach(x => x.cancel()); a.cancel();
+  [stage, $('scCity'), $('scDoor'), $('scHall')].forEach(el => el.getAnimations().forEach(x => x.cancel())); a.cancel();
 }
 $('iskip').addEventListener('click', endIntro);
 document.addEventListener('keydown', e => { if (running && (e.key === 'Escape' || e.key === 'Enter')) endIntro(); });
